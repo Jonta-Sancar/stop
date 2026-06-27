@@ -1,8 +1,8 @@
-CREATE DATABASE `stop_do_jonta`;
+CREATE DATABASE IF NOT EXISTS `stop_do_jonta`;
 
 USE `stop_do_jonta`;
 
-CREATE TABLE `players` (
+CREATE TABLE IF NOT EXISTS `players` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `name` varchar(255) NOT NULL,
   `picture` varchar(30) NOT NULL,
@@ -10,7 +10,7 @@ CREATE TABLE `players` (
   `password` varchar(255) NOT NULL
 );
 
-CREATE TABLE `boards` (
+CREATE TABLE IF NOT EXISTS `boards` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `name` varchar(255) NOT NULL,
   `max_time` int(11) NOT NULL COMMENT 'in seconds',
@@ -18,21 +18,21 @@ CREATE TABLE `boards` (
   FOREIGN KEY (id_player) REFERENCES players(id) ON DELETE CASCADE
 );
 
-CREATE TABLE `themes` (
+CREATE TABLE IF NOT EXISTS `themes` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `title` varchar(50) NOT NULL,
   `id_board` int(11) NOT NULL,
   FOREIGN KEY (id_board) REFERENCES boards(id) ON DELETE CASCADE
 );
 
-CREATE TABLE `sessions` (
+CREATE TABLE IF NOT EXISTS `sessions` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `id_board` int(11) NOT NULL,
   FOREIGN KEY (id_player) REFERENCES players(id) ON DELETE CASCADE,
   FOREIGN KEY (id_board) REFERENCES boards(id) ON DELETE CASCADE
 );
 
-CREATE TABLE `sessions_conn_players` (
+CREATE TABLE IF NOT EXISTS `sessions_conn_players` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `id_session` int(11) NOT NULL,
   `id_player` int(11) NOT NULL,
@@ -40,7 +40,7 @@ CREATE TABLE `sessions_conn_players` (
   FOREIGN KEY (id_player) REFERENCES players(id) ON DELETE CASCADE
 );
 
-CREATE TABLE `sessions_times` (
+CREATE TABLE IF NOT EXISTS `sessions_times` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `start` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `end` DATETIME NOT NULL DEFAULT NULL,
@@ -49,7 +49,7 @@ CREATE TABLE `sessions_times` (
   FOREIGN KEY (id_session) REFERENCES sessions(id) ON DELETE CASCADE
 );
 
-CREATE TABLE `sessions_times_answers` (
+CREATE TABLE IF NOT EXISTS `sessions_times_answers` (
   `id` int(11) NOT NULL AUTO_INCREMENT PRIMARY KEY,
   `answer` varchar(255) NOT NULL DEFAULT '<<--->>',
   `status` enum('correct', 'equals', 'incorrect') NOT NULL,
