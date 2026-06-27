@@ -31,7 +31,7 @@ class Migrate {
       $basename = basename($file);
       $init = explode('_', $basename)[0];
 
-      if($init != 'ok'){
+      if($init != env("MIGRATION_IDENTIFIER")){
         $migrations[] = $file;
       }
     }
@@ -41,7 +41,7 @@ class Migrate {
 
   private static function changeMigrationStatus($file){
     $basename = basename($file);
-    $new_path = self::PATH . 'ok_'. date('Ymd-His') . '_'. $basename;
+    $new_path = self::PATH . env("MIGRATION_IDENTIFIER") . '_'. date('Ymd-His') . '_'. $basename;
 
     rename($file, $new_path);
   }
